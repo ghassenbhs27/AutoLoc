@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import tn.esprit.autoloc.domain.enums.StatutVehicule;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +26,9 @@ public class Vehicule {
     private String modele;
     private String immatriculation;
     private Integer annee;
+
+    @Column(name = "tarif_journalier", precision = 38, scale = 2)
+    private BigDecimal tarifJournalier;
 
     @Enumerated(EnumType.STRING)
     private StatutVehicule statut;

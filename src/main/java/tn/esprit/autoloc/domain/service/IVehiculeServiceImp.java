@@ -7,11 +7,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.domain.enums.StatutVehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.util.List;
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 @Service
 @AllArgsConstructor
@@ -47,6 +49,31 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<Vehicule> consulterVehicules() {
         return vehiculeRepository.findAll();
+    }
+
+    @Override
+    public List<Vehicule> consulterVehiculesParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> consulterVehiculesParMarqueContenant(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    @Override
+    public List<Vehicule> consulterVehiculesAvecTarifJournalierSuperieur(BigDecimal tarifJournalier) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarifJournalier);
+    }
+
+    @Override
+    public List<Vehicule> consulterVehiculesParMarqueEtStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> consulterVehiculesDisponiblesTrieesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
 
     @Override
