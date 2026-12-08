@@ -3,6 +3,9 @@ package tn.esprit.autoloc.domain.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientRequestDto;
+import tn.esprit.autoloc.dto.ClientResponseDto;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.ClientRepository;
 
 import java.util.List;
@@ -11,10 +14,12 @@ import java.util.List;
 @AllArgsConstructor
 public class IClientServiceImp implements IClientService {
     private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
-    public Client ajouterClient(Client client) {
-        return clientRepository.save(client);
+    public ClientResponseDto ajouterClient(ClientRequestDto clientRequestDto) {
+        Client client = clientMapper.toEntity(clientRequestDto);
+        return clientMapper.toResponseDto(clientRepository.save(client));
     }
 
     @Override
@@ -23,13 +28,17 @@ public class IClientServiceImp implements IClientService {
     }
 
     @Override
-    public List<Client> consulterClients() {
-        return clientRepository.findAll();
+    public List<ClientResponseDto> consulterClients() {
+        return clientRepository.findAll().stream()
+                .map(clientMapper::toResponseDto)
+                .toList();
     }
 
     @Override
-    public Client consulterClientById(Long idClient) {
-        return clientRepository.findById(idClient).orElse(null);
+    public ClientResponseDto consulterClientById(Long idClient) {
+        return clientRepository.findById(idClient)
+                .map(clientMapper::toResponseDto)
+                .orElse(null);
     }
 
     @Override
